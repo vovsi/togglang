@@ -1,12 +1,12 @@
 #!/bin/bash
-# Builds KeyboardSwitcher.app — a ready-to-run application bundle.
+# Builds Togglang.app — a ready-to-run application bundle.
 # No Xcode project needed; just Swift + the command line tools.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
-APP_NAME="KeyboardSwitcher"
+APP_NAME="Togglang"
 BUILD_DIR="$ROOT/.build/release"
 APP_DIR="$ROOT/dist/$APP_NAME.app"
 

@@ -15,7 +15,7 @@ Build and run (from repo root):
 
 ```bash
 swift build
-.build/debug/KeyboardSwitcher
+.build/debug/Togglang
 ```
 
 Build the distributable `.app` bundle (release, ad-hoc signed):
@@ -24,19 +24,19 @@ Build the distributable `.app` bundle (release, ad-hoc signed):
 ./Scripts/build_app.sh
 ```
 
-Produces `dist/KeyboardSwitcher.app`. No test suite exists in this repo.
+Produces `dist/Togglang.app`. No test suite exists in this repo.
 
 Since the app requires Accessibility permission and taps live system-wide
 keystrokes, it can't be meaningfully exercised headlessly — verify behavior by
 running the built app and typing in a real text field.
 
 After making code changes, rebuild the `.app` and relaunch it automatically
-(kill any running instance, `./Scripts/build_app.sh`, `open dist/KeyboardSwitcher.app`)
+(kill any running instance, `./Scripts/build_app.sh`, `open dist/Togglang.app`)
 without waiting to be asked.
 
 ## Architecture
 
-Pipeline, one file per stage, all in `Sources/KeyboardSwitcher/`:
+Pipeline, one file per stage, all in `Sources/Togglang/`:
 
 1. **`EventTapManager`** — owns a global `CGEventTap` (requires Accessibility
    permission) that observes every keyDown system-wide. Routes letter/punctuation

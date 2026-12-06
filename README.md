@@ -1,4 +1,4 @@
-# KeyboardSwitcher
+# Togglang
 
 A tiny macOS menu bar utility that fixes the classic "typed a Russian word
 while the keyboard was still in English mode" (or vice versa) mistake —
@@ -6,7 +6,7 @@ automatically, as you type.
 
 If you finish typing a word and it isn't a real word in the language your
 current keyboard layout produces, but reading the *same physical keys*
-under the other layout gives a real word, KeyboardSwitcher assumes you
+under the other layout gives a real word, Togglang assumes you
 forgot to switch layout. It then:
 
 1. switches the system keyboard layout for you (English ⇄ Russian), and
@@ -16,9 +16,9 @@ If your layout was already correct, it does nothing.
 
 ## Install
 
-A ready-to-run build is in [`dist/KeyboardSwitcher.app`](dist/KeyboardSwitcher.app).
+A ready-to-run build is in [`dist/Togglang.app`](dist/Togglang.app).
 
-1. Move `KeyboardSwitcher.app` to `/Applications`.
+1. Move `Togglang.app` to `/Applications`.
 2. It is not notarized/signed by an Apple Developer ID (this is a personal
    tool), so the first time you open it, **right-click → Open** instead of
    double-clicking, then confirm in the Gatekeeper dialog. After that it
@@ -29,7 +29,7 @@ A ready-to-run build is in [`dist/KeyboardSwitcher.app`](dist/KeyboardSwitcher.a
    then relaunch the app (or wait a couple of seconds — it retries
    automatically).
 4. Make sure a Russian input source is actually added: System Settings →
-   Keyboard → Input Sources → Edit… → add "Russian". KeyboardSwitcher only
+   Keyboard → Input Sources → Edit… → add "Russian". Togglang only
    switches between layouts you already have enabled; it can't invent one.
 5. You'll see a keyboard icon in the menu bar. That's it — just type
    normally in any app.
@@ -42,7 +42,7 @@ Settings panes, quit).
 
 Every physical key has a fixed position (e.g. the key that types `t` in
 English types `е` in the standard Russian ЙЦУКЕН layout — same key,
-different mapping). KeyboardSwitcher's background helper:
+different mapping). Togglang's background helper:
 
 - watches raw key codes system-wide (not the characters actually inserted),
 - buffers the keys typed since the last space/punctuation/enter as "the
@@ -79,12 +79,12 @@ Requires only Xcode Command Line Tools (no Xcode project, no App Store):
 ./Scripts/build_app.sh
 ```
 
-This produces `dist/KeyboardSwitcher.app`, ad-hoc signed and ready to move
+This produces `dist/Togglang.app`, ad-hoc signed and ready to move
 to `/Applications`. Source is plain SwiftPM (`Package.swift` +
-`Sources/KeyboardSwitcher`); the two dictionaries live in `Resources/`.
+`Sources/Togglang`); the two dictionaries live in `Resources/`.
 
 ## Uninstall
 
-Quit from the menu bar → delete `KeyboardSwitcher.app` from `/Applications`.
+Quit from the menu bar → delete `Togglang.app` from `/Applications`.
 Optionally remove its entry under System Settings → Privacy & Security →
 Accessibility.

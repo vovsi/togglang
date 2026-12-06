@@ -52,7 +52,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func buildMenu() {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-        statusItem.button?.image = NSImage(systemSymbolName: "keyboard", accessibilityDescription: "KeyboardSwitcher")
+        statusItem.button?.image = NSImage(systemSymbolName: "keyboard", accessibilityDescription: "Togglang")
 
         let menu = NSMenu()
 
@@ -78,7 +78,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         menu.addItem(.separator())
 
-        let quitItem = NSMenuItem(title: "Quit KeyboardSwitcher", action: #selector(quit), keyEquivalent: "q")
+        let quitItem = NSMenuItem(title: "Quit Togglang", action: #selector(quit), keyEquivalent: "q")
         quitItem.target = self
         menu.addItem(quitItem)
 
@@ -87,7 +87,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func updateStatusIcon(active: Bool) {
         let symbol = active ? "keyboard" : "keyboard.badge.ellipsis"
-        statusItem.button?.image = NSImage(systemSymbolName: symbol, accessibilityDescription: "KeyboardSwitcher")
+        statusItem.button?.image = NSImage(systemSymbolName: symbol, accessibilityDescription: "Togglang")
     }
 
     @objc private func toggleEnabled() {

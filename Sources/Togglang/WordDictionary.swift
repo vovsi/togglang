@@ -23,7 +23,7 @@ final class WordDictionary {
         englishCutoff = Int(Double(englishRanks.count) * noiseCutoffFraction)
         russianCutoff = Int(Double(russianRanks.count) * noiseCutoffFraction)
         if englishRanks.isEmpty || russianRanks.isEmpty {
-            NSLog("KeyboardSwitcher: word list(s) failed to load — dictionary-based checks are disabled.")
+            NSLog("Togglang: word list(s) failed to load — dictionary-based checks are disabled.")
         }
     }
 

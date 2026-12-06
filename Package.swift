@@ -2,12 +2,12 @@
 import PackageDescription
 
 let package = Package(
-    name: "KeyboardSwitcher",
+    name: "Togglang",
     platforms: [.macOS(.v13)],
     targets: [
         .executableTarget(
-            name: "KeyboardSwitcher",
-            path: "Sources/KeyboardSwitcher"
+            name: "Togglang",
+            path: "Sources/Togglang"
         )
     ]
 )

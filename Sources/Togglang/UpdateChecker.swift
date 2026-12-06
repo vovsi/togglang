@@ -68,7 +68,7 @@ enum UpdateChecker {
 
         var request = URLRequest(url: url)
         request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
-        request.setValue("KeyboardSwitcher", forHTTPHeaderField: "User-Agent")
+        request.setValue("Togglang", forHTTPHeaderField: "User-Agent")
         request.cachePolicy = .reloadIgnoringLocalCacheData
         request.timeoutInterval = 15
 
@@ -112,7 +112,7 @@ enum UpdateChecker {
     /// written to a temp file and run with `nohup`.
     static func performUpdate(_ info: BuildInfo) throws {
         let bundlePath = Bundle.main.bundlePath
-        let logPath = (NSHomeDirectory() as NSString).appendingPathComponent("Library/Logs/KeyboardSwitcher-update.log")
+        let logPath = (NSHomeDirectory() as NSString).appendingPathComponent("Library/Logs/Togglang-update.log")
         let script = """
         #!/bin/bash
         set -uo pipefail
@@ -126,9 +126,9 @@ enum UpdateChecker {
 
         fail() {
           echo "FAILED: $1"
-          /usr/bin/osascript -e "display dialog \\"KeyboardSwitcher update failed: $1
+          /usr/bin/osascript -e "display dialog \\"Togglang update failed: $1
 
-        See $LOG\\" buttons {\\"OK\\"} default button 1 with icon caution with title \\"KeyboardSwitcher\\"" >/dev/null 2>&1
+        See $LOG\\" buttons {\\"OK\\"} default button 1 with icon caution with title \\"Togglang\\"" >/dev/null 2>&1
           # Bring the old build back so the user isn't left without the app.
           [ -d "$APP" ] && /usr/bin/open "$APP"
           exit 1
@@ -144,7 +144,7 @@ enum UpdateChecker {
         /usr/bin/git -C "$REPO" pull --ff-only || fail "git pull failed (uncommitted local changes?)"
         "$REPO/Scripts/build_app.sh" || fail "build failed"
 
-        BUILT="$REPO/dist/KeyboardSwitcher.app"
+        BUILT="$REPO/dist/Togglang.app"
         [ -d "$BUILT" ] || fail "build produced no app bundle"
         if [ "$APP" != "$BUILT" ]; then
           /bin/rm -rf "$APP" && /usr/bin/ditto "$BUILT" "$APP" || fail "could not replace $APP"
@@ -155,7 +155,7 @@ enum UpdateChecker {
         """
 
         let scriptPath = (NSTemporaryDirectory() as NSString)
-            .appendingPathComponent("keyboardswitcher-update-\(UUID().uuidString).sh")
+            .appendingPathComponent("togglang-update-\(UUID().uuidString).sh")
         try script.write(toFile: scriptPath, atomically: true, encoding: .utf8)
         try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: scriptPath)
 

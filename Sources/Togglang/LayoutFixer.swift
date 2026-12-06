@@ -1,7 +1,7 @@
 import Foundation
 import os
 
-private let logger = Logger(subsystem: "com.keyboardswitcher.app", category: "LayoutFixer")
+private let logger = Logger(subsystem: "com.togglang.app", category: "LayoutFixer")
 
 /// Decides whether a just-finished word was typed in the wrong keyboard
 /// layout and, if so, switches the layout and retypes the word correctly.
