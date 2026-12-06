@@ -1,4 +1,8 @@
-# Togglang
+<p align="center">
+  <img src="Resources/icon.png" width="128" height="128" alt="Togglang icon">
+</p>
+
+<h1 align="center">Togglang</h1>
 
 A tiny macOS menu bar utility that fixes the classic "typed a Russian word
 while the keyboard was still in English mode" (or vice versa) mistake —
